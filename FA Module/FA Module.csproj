@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FA510409-7604-412C-8AA1-3A971E9848FF}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>FA_Module</RootNamespace>
+    <AssemblyName>FA Module</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Database\Database.cs" />
+    <Compile Include="Database\tfmsEntities.cs" />
+    <Compile Include="Forms\AssetLedgerControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AssetLedgerControl.Designer.cs">
+      <DependentUpon>AssetLedgerControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AssetMasterControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AssetMasterControl.Designer.cs">
+      <DependentUpon>AssetMasterControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AssetSetupControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AssetSetupControl.Designer.cs">
+      <DependentUpon>AssetSetupControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AssetTypeControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AssetTypeControl.Designer.cs">
+      <DependentUpon>AssetTypeControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DepreciationGenerationControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DepreciationGenerationControl.Designer.cs">
+      <DependentUpon>DepreciationGenerationControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Account.cs" />
+    <Compile Include="Models\account_balance.cs" />
+    <Compile Include="Models\account_balance_type.cs" />
+    <Compile Include="Models\account_master.cs" />
+    <Compile Include="Models\account_relation.cs" />
+    <Compile Include="Models\account_type.cs" />
+    <Compile Include="Models\address_book.cs" />
+    <Compile Include="Models\address_relation.cs" />
+    <Compile Include="Models\ap_setup.cs" />
+    <Compile Include="Models\ap_voucher_tax.cs" />
+    <Compile Include="Models\area_master.cs" />
+    <Compile Include="Models\a_asset_ledger.cs" />
+    <Compile Include="Models\a_asset_master.cs" />
+    <Compile Include="Models\a_asset_setup.cs" />
+    <Compile Include="Models\a_asset_type_master.cs" />
+    <Compile Include="Models\blg_cf_coins.cs" />
+    <Compile Include="Models\blg_collectors.cs" />
+    <Compile Include="Models\blg_dailyweigh.cs" />
+    <Compile Include="Models\blg_paymentdetail.cs" />
+    <Compile Include="Models\blg_pay_master.cs" />
+    <Compile Include="Models\blg_period.cs" />
+    <Compile Include="Models\blg_product.cs" />
+    <Compile Include="Models\blg_purchase.cs" />
+    <Compile Include="Models\blg_purchase_line.cs" />
+    <Compile Include="Models\blg_quality.cs" />
+    <Compile Include="Models\blg_ratemaster.cs" />
+    <Compile Include="Models\blg_rate_codes.cs" />
+    <Compile Include="Models\blg_routemaster.cs" />
+    <Compile Include="Models\blg_setup.cs" />
+    <Compile Include="Models\blg_sms.cs" />
+    <Compile Include="Models\blg_supplierledger.cs" />
+    <Compile Include="Models\blg_transactions.cs" />
+    <Compile Include="Models\blg_transportmaster.cs" />
+    <Compile Include="Models\bl_issue_detail.cs" />
+    <Compile Include="Models\bl_issue_master.cs" />
+    <Compile Include="Models\bl_monthly_rate.cs" />
+    <Compile Include="Models\bl_route_relation.cs" />
+    <Compile Include="Models\bl_route_trn_setup.cs" />
+    <Compile Include="Models\bl_sup_register.cs" />
+    <Compile Include="Models\bl_sup_trn_setup.cs" />
+    <Compile Include="Models\bl_transaction_detail.cs" />
+    <Compile Include="Models\bl_transaction_master.cs" />
+    <Compile Include="Models\company.cs" />
+    <Compile Include="Models\cop_detail.cs" />
+    <Compile Include="Models\cop_master.cs" />
+    <Compile Include="Models\custom_report.cs" />
+    <Compile Include="Models\daily_attendance.cs" />
+    <Compile Include="Models\districtcode.cs" />
+    <Compile Include="Models\employee_master.cs" />
+    <Compile Include="Models\est_division.cs" />
+    <Compile Include="Models\est_elevationtype.cs" />
+    <Compile Include="Models\est_employee.cs" />
+    <Compile Include="Models\est_estate.cs" />
+    <Compile Include="Models\est_estatetype.cs" />
+    <Compile Include="Models\est_placeofworktype.cs" />
+    <Compile Include="Models\fiscal_year.cs" />
+    <Compile Include="Models\grn_detail.cs" />
+    <Compile Include="Models\grn_master.cs" />
+    <Compile Include="Models\inventory_ledger.cs" />
+    <Compile Include="Models\inv_doc_request_detail.cs" />
+    <Compile Include="Models\inv_doc_request_master.cs" />
+    <Compile Include="Models\inv_doc_type.cs" />
+    <Compile Include="Models\inv_doc_type_journal.cs" />
+    <Compile Include="Models\inv_doc_type_product.cs" />
+    <Compile Include="Models\inv_made_stock.cs" />
+    <Compile Include="Models\inv_setup.cs" />
+    <Compile Include="Models\issue_detail.cs" />
+    <Compile Include="Models\issue_master.cs" />
+    <Compile Include="Models\Journal.cs" />
+    <Compile Include="Models\JournalHeader.cs" />
+    <Compile Include="Models\JournalLine.cs" />
+    <Compile Include="Models\journal_header.cs" />
+    <Compile Include="Models\journal_line.cs" />
+    <Compile Include="Models\partner.cs" />
+    <Compile Include="Models\partner_ledger.cs" />
+    <Compile Include="Models\partner_type.cs" />
+    <Compile Include="Models\payment_detail.cs" />
+    <Compile Include="Models\payment_master.cs" />
+    <Compile Include="Models\payment_type.cs" />
+    <Compile Include="Models\pay_advance_master.cs" />
+    <Compile Include="Models\pay_allowancemaster.cs" />
+    <Compile Include="Models\pay_allowance_rule.cs" />
+    <Compile Include="Models\pay_allowance_setup.cs" />
+    <Compile Include="Models\pay_arrears.cs" />
+    <Compile Include="Models\pay_banksetup.cs" />
+    <Compile Include="Models\pay_branch.cs" />
+    <Compile Include="Models\pay_category.cs" />
+    <Compile Include="Models\pay_cost_center.cs" />
+    <Compile Include="Models\pay_dailyattendance.cs" />
+    <Compile Include="Models\pay_daily_attendance.cs" />
+    <Compile Include="Models\pay_designation.cs" />
+    <Compile Include="Models\pay_desig_lang.cs" />
+    <Compile Include="Models\pay_employee_master.cs" />
+    <Compile Include="Models\pay_employee_name_alt.cs" />
+    <Compile Include="Models\pay_employee_type.cs" />
+    <Compile Include="Models\pay_emp_category.cs" />
+    <Compile Include="Models\pay_emp_grade.cs" />
+    <Compile Include="Models\pay_holidaydetails.cs" />
+    <Compile Include="Models\pay_leavemaster.cs" />
+    <Compile Include="Models\pay_leavesetup.cs" />
+    <Compile Include="Models\pay_lettertoemployee.cs" />
+    <Compile Include="Models\pay_loan_detail.cs" />
+    <Compile Include="Models\pay_loan_master.cs" />
+    <Compile Include="Models\pay_loan_type_master.cs" />
+    <Compile Include="Models\pay_month_period.cs" />
+    <Compile Include="Models\pay_occupation.cs" />
+    <Compile Include="Models\pay_reschedule_loan.cs" />
+    <Compile Include="Models\pay_setup.cs" />
+    <Compile Include="Models\pay_setup_category.cs" />
+    <Compile Include="Models\pay_shift_master.cs" />
+    <Compile Include="Models\pay_slipmaster.cs" />
+    <Compile Include="Models\pay_slip_details.cs" />
+    <Compile Include="Models\pay_work_center.cs" />
+    <Compile Include="Models\pay_work_code.cs" />
+    <Compile Include="Models\period_master.cs" />
+    <Compile Include="Models\price_list_type.cs" />
+    <Compile Include="Models\product_category.cs" />
+    <Compile Include="Models\product_master.cs" />
+    <Compile Include="Models\product_price_list.cs" />
+    <Compile Include="Models\product_price_list_item.cs" />
+    <Compile Include="Models\product_type.cs" />
+    <Compile Include="Models\purchase_order_detail.cs" />
+    <Compile Include="Models\purchase_order_master.cs" />
+    <Compile Include="Models\purchase_order_tax.cs" />
+    <Compile Include="Models\report_format.cs" />
+    <Compile Include="Models\report_header_main.cs" />
+    <Compile Include="Models\sys_applications.cs" />
+    <Compile Include="Models\sys_appobjects.cs" />
+    <Compile Include="Models\sys_bank.cs" />
+    <Compile Include="Models\sys_bank_branch.cs" />
+    <Compile Include="Models\sys_blg_setupmaster.cs" />
+    <Compile Include="Models\sys_deno_value.cs" />
+    <Compile Include="Models\sys_departments.cs" />
+    <Compile Include="Models\sys_devices.cs" />
+    <Compile Include="Models\sys_journal_type.cs" />
+    <Compile Include="Models\sys_loandetail.cs" />
+    <Compile Include="Models\sys_loanmaster.cs" />
+    <Compile Include="Models\sys_loan_type_master.cs" />
+    <Compile Include="Models\sys_menumaster.cs" />
+    <Compile Include="Models\sys_menuobjectrelation.cs" />
+    <Compile Include="Models\sys_menurelation.cs" />
+    <Compile Include="Models\sys_modules.cs" />
+    <Compile Include="Models\sys_next_no.cs" />
+    <Compile Include="Models\sys_objects.cs" />
+    <Compile Include="Models\sys_objecttypes.cs" />
+    <Compile Include="Models\sys_select_id.cs" />
+    <Compile Include="Models\sys_tax.cs" />
+    <Compile Include="Models\sys_tax_compute.cs" />
+    <Compile Include="Models\sys_tax_setup.cs" />
+    <Compile Include="Models\sys_tax_table.cs" />
+    <Compile Include="Models\sys_uomconversion.cs" />
+    <Compile Include="Models\sys_users.cs" />
+    <Compile Include="Models\sys_user_object_security.cs" />
+    <Compile Include="Models\sys_user_roles.cs" />
+    <Compile Include="Models\sys_valuetype.cs" />
+    <Compile Include="Models\sys_workflow.cs" />
+    <Compile Include="Models\transaction_type.cs" />
+    <Compile Include="Models\uom_master.cs" />
+    <Compile Include="Models\voucher_line.cs" />
+    <Compile Include="Models\voucher_master.cs" />
+    <Compile Include="Models\v_vehicle_master.cs" />
+    <Compile Include="Models\v_vehicle_tran.cs" />
+    <Compile Include="Models\warehouse_location.cs" />
+    <Compile Include="Models\warehouse_master.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RuntimeValues.cs" />
+    <EmbeddedResource Include="Forms\AssetLedgerControl.resx">
+      <DependentUpon>AssetLedgerControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AssetMasterControl.resx">
+      <DependentUpon>AssetMasterControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AssetSetupControl.resx">
+      <DependentUpon>AssetSetupControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AssetTypeControl.resx">
+      <DependentUpon>AssetTypeControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DepreciationGenerationControl.resx">
+      <DependentUpon>DepreciationGenerationControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <PackageReference Include="EntityFramework">
+      <Version>6.5.2</Version>
+    </PackageReference>
+    <PackageReference Include="EntityFramework6.Npgsql">
+      <Version>6.4.3</Version>
+    </PackageReference>
+    <PackageReference Include="Npgsql">
+      <Version>6.0.11</Version>
+    </PackageReference>
+    <PackageReference Include="System.Configuration.ConfigurationManager">
+      <Version>11.0.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
