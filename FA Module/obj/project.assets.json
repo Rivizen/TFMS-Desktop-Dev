@@ -2172,11 +2172,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Charith\\source\\repos\\FA Module\\FA Module\\FA Module.csproj",
+      "projectUniqueName": "C:\\Users\\Charith\\source\\repos\\TFMS-Desktop-Dev\\FA Module\\FA Module.csproj",
       "projectName": "FA Module",
-      "projectPath": "C:\\Users\\Charith\\source\\repos\\FA Module\\FA Module\\FA Module.csproj",
+      "projectPath": "C:\\Users\\Charith\\source\\repos\\TFMS-Desktop-Dev\\FA Module\\FA Module.csproj",
       "packagesPath": "C:\\Users\\Charith\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Charith\\source\\repos\\FA Module\\FA Module\\obj\\",
+      "outputPath": "C:\\Users\\Charith\\source\\repos\\TFMS-Desktop-Dev\\FA Module\\obj\\",
       "projectStyle": "PackageReference",
       "skipContentFileWrite": true,
       "UsingMicrosoftNETSdk": false,

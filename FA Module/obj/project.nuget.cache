@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "dSumu8NPyuA=",
+  "dgSpecHash": "YfEOArsZkLw=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Charith\\source\\repos\\FA Module\\FA Module\\FA Module.csproj",
+  "projectFilePath": "C:\\Users\\Charith\\source\\repos\\TFMS-Desktop-Dev\\FA Module\\FA Module.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Charith\\.nuget\\packages\\entityframework\\6.5.2\\entityframework.6.5.2.nupkg.sha512",
     "C:\\Users\\Charith\\.nuget\\packages\\entityframework6.npgsql\\6.4.3\\entityframework6.npgsql.6.4.3.nupkg.sha512",

@@ -34,3 +34,39 @@ C:\Users\Charith\source\repos\FA Module\FA Module\obj\Debug\FA_Module.Forms.Asse
 C:\Users\Charith\source\repos\FA Module\FA Module\obj\Debug\FA_Module.Forms.AssetMasterControl.resources
 C:\Users\Charith\source\repos\FA Module\FA Module\obj\Debug\FA_Module.Forms.AssetLedgerControl.resources
 C:\Users\Charith\source\repos\FA Module\FA Module\obj\Debug\FA_Module.Forms.DepreciationGenerationControl.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.csproj.AssemblyReference.cache
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.csproj.SuggestedBindingRedirects.cache
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.exe.config
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.AssetLedgerControl.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.AssetMasterControl.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.AssetSetupControl.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.AssetTypeControl.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.DepreciationGenerationControl.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.MainForm.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Properties.Resources.resources
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.csproj.GenerateResource.cache
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.csproj.CoreCompileInputs.cache
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.exe
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.pdb
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\FA Module.exe.config
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\FA Module.exe
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\FA Module.pdb
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\EntityFramework.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\EntityFramework6.Npgsql.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\Microsoft.Bcl.HashCode.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\Npgsql.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Buffers.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Collections.Immutable.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Configuration.ConfigurationManager.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Memory.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Text.Json.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Threading.Channels.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.ValueTuple.dll
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.csproj.Up2Date

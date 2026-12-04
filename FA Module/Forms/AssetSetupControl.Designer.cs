@@ -1,37 +1,37 @@
 ﻿
 namespace FA_Module.Forms
+{
+    partial class AssetSetupControl
     {
-        partial class AssetSetupControl
+        /// <summary> 
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary> 
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+
+        protected override void Dispose(bool disposing)
         {
-            /// <summary> 
-            /// Required designer variable.
-            /// </summary>
-            private System.ComponentModel.IContainer components = null;
-
-            /// <summary> 
-            /// Clean up any resources being used.
-            /// </summary>
-            /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-
-            protected override void Dispose(bool disposing)
+            if (disposing && (components != null))
             {
-                if (disposing && (components != null))
-                {
-                    components.Dispose();
-                }
-
-                base.Dispose(disposing);
+                components.Dispose();
             }
 
-            #region Component Designer generated code
+            base.Dispose(disposing);
+        }
 
-            /// <summary> 
-            /// Required method for Designer support - do not modify 
-            /// the contents of this method with the code editor.
-            /// </summary>
+        #region Component Designer generated code
 
-            private void InitializeComponent()
-            {
+        /// <summary> 
+        /// Required method for Designer support - do not modify 
+        /// the contents of this method with the code editor.
+        /// </summary>
+
+        private void InitializeComponent()
+        {
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.grpPeriod = new System.Windows.Forms.GroupBox();
@@ -54,12 +54,15 @@ namespace FA_Module.Forms
             this.cmbExpenseJournal = new System.Windows.Forms.ComboBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
+            this.btnNew = new System.Windows.Forms.Button();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnEdit = new System.Windows.Forms.Button();
             this.grpPeriod.SuspendLayout();
             this.grpFrequency.SuspendLayout();
             this.grpCalculation.SuspendLayout();
             this.grpNumbering.SuspendLayout();
             this.grpJournal.SuspendLayout();
+            this.flowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblTitle
@@ -311,14 +314,42 @@ namespace FA_Module.Forms
             this.btnClear.UseVisualStyleBackColor = true;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
+            // btnNew
+            // 
+            this.btnNew.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnNew.Location = new System.Drawing.Point(441, 15);
+            this.btnNew.Margin = new System.Windows.Forms.Padding(0, 15, 0, 0);
+            this.btnNew.Name = "btnNew";
+            this.btnNew.Size = new System.Drawing.Size(73, 28);
+            this.btnNew.TabIndex = 10;
+            this.btnNew.Text = "New";
+            this.btnNew.UseVisualStyleBackColor = true;
+            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
+            // 
             // flowLayoutPanel1
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(65)))), ((int)(((byte)(95)))));
+            this.flowLayoutPanel1.Controls.Add(this.btnEdit);
+            this.flowLayoutPanel1.Controls.Add(this.btnNew);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(617, 60);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(617, 61);
             this.flowLayoutPanel1.TabIndex = 9;
+            // 
+            // btnEdit
+            // 
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnEdit.Location = new System.Drawing.Point(524, 15);
+            this.btnEdit.Margin = new System.Windows.Forms.Padding(10, 15, 20, 0);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(73, 28);
+            this.btnEdit.TabIndex = 11;
+            this.btnEdit.Text = "Edit";
+            this.btnEdit.UseVisualStyleBackColor = true;
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
+
             // 
             // AssetSetupControl
             // 
@@ -329,7 +360,6 @@ namespace FA_Module.Forms
             this.BackColor = System.Drawing.SystemColors.Control;
             this.Controls.Add(this.lblSubtitle);
             this.Controls.Add(this.lblTitle);
-            this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.grpPeriod);
             this.Controls.Add(this.grpFrequency);
             this.Controls.Add(this.grpCalculation);
@@ -337,6 +367,7 @@ namespace FA_Module.Forms
             this.Controls.Add(this.grpJournal);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnClear);
+            this.Controls.Add(this.flowLayoutPanel1);
             this.Name = "AssetSetupControl";
             this.Size = new System.Drawing.Size(617, 598);
             this.grpPeriod.ResumeLayout(false);
@@ -349,6 +380,7 @@ namespace FA_Module.Forms
             this.grpNumbering.PerformLayout();
             this.grpJournal.ResumeLayout(false);
             this.grpJournal.PerformLayout();
+            this.flowLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -378,7 +410,8 @@ namespace FA_Module.Forms
         private System.Windows.Forms.ComboBox cmbExpenseJournal;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.Button btnNew;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Button btnEdit;
     }
 }
-    

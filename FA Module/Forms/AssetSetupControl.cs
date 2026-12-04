@@ -14,12 +14,23 @@ namespace FA_Module.Forms
 {
     public partial class AssetSetupControl : UserControl
     {
+        private enum FormMode
+        {
+            View,
+            New,
+            Edit
+        }
+
+        private FormMode currentMode = FormMode.View;
+        private int? currentSetupId = null;
+        private bool hasAssets = false;
         public AssetSetupControl()
         {
             InitializeComponent();
             period_load();
-            CmbExpenseJournal_load();
-
+            loadCmb();
+            LoadSetup();
+            SetFormMode(FormMode.View);
         }
 
         private void period_load()
@@ -29,13 +40,69 @@ namespace FA_Module.Forms
             txtPeriodEnd.Text = curPeriod.end_date.ToString();
         }
 
-        private void CmbExpenseJournal_load()
+        private void LoadSetup()
+        {
+            using (var db = new tfmsEntities())
+            {
+                var setup = db.a_asset_setup
+                    .FirstOrDefault(x =>
+                        x.company_id == RuntimeValues.CurrentCompany.id);
+
+                if (setup == null)
+                {
+                    currentSetupId = null;
+                    hasAssets = false;
+                    return;
+                }
+
+                currentSetupId = setup.id;
+
+                hasAssets = db.a_asset_master.Any(x => x.company_id == RuntimeValues.CurrentCompany.id);
+
+                rdoPeriodWise.Checked = setup.period_expenses_gen == true;
+                rdoQuarterly.Checked = setup.quartly_expenses_gen == true;
+                rdoYearly.Checked = setup.yearly_expenses_gen == true;
+
+                cmbCalculationMethod.SelectedItem = setup.calculation_method;
+                cmbExpenseJournal.SelectedValue = setup.asset_expense_journal;
+                txtAssetNoFormat.Text = setup.asset_no_method;
+            }
+        }
+
+        private void SetFormMode(FormMode mode)
+        {
+            currentMode = mode;
+
+            bool editable = mode == FormMode.New || mode == FormMode.Edit;
+
+            cmbCalculationMethod.Enabled = editable;
+            cmbExpenseJournal.Enabled = editable;
+            rdoPeriodWise.Enabled = editable;
+            rdoQuarterly.Enabled = editable;
+            rdoYearly.Enabled = editable;
+            txtAssetNoFormat.Enabled = editable;
+            btnSave.Enabled = editable;
+            btnClear.Enabled = editable;
+            btnNew.Enabled = mode == FormMode.View && currentSetupId == null;
+            btnEdit.Enabled = mode == FormMode.View && currentSetupId != null;
+
+            if (mode == FormMode.Edit && hasAssets)
+            {
+                txtAssetNoFormat.Enabled = false;
+
+                rdoPeriodWise.Enabled = false;
+                rdoQuarterly.Enabled = false;
+                rdoYearly.Enabled = false;
+            }
+        }
+
+        private void loadCmb()
         {
             using (var db = new tfmsEntities())
             {
                 int id = db.sys_journal_type.Where(t => t.type_code == "FA").FirstOrDefault().id;
                 var journals = db.journal
-                    .Where(j => j.journal_type_id == id)
+                    .Where(j => j.journal_type_id == id && j.company_id == RuntimeValues.CurrentCompany.id)
                     .Select(j => new
                     {
                         j.id,
@@ -45,19 +112,51 @@ namespace FA_Module.Forms
                 cmbExpenseJournal.DataSource = journals;
                 cmbExpenseJournal.DisplayMember = "DisplayName";
                 cmbExpenseJournal.ValueMember = "id";
+
+                hasAssets = db.a_asset_master.Any(x => x.company_id == RuntimeValues.CurrentCompany.id);
             }
             cmbExpenseJournal.SelectedIndex = -1;
         }
 
-        private void btnClear_Click(object sender, EventArgs e)
+        private void ClearForm()
         {
             rdoPeriodWise.Checked = false;
             rdoQuarterly.Checked = false;
             rdoYearly.Checked = false;
+
             cmbCalculationMethod.SelectedIndex = -1;
             cmbExpenseJournal.SelectedIndex = -1;
-            txtAssetNoFormat.Clear();
 
+            txtAssetNoFormat.Clear();
+        }
+
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+
+            currentSetupId = null;
+            hasAssets = false;
+
+            SetFormMode(FormMode.New);
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (currentSetupId == null)
+            {
+                MessageBox.Show("No Asset Setup record selected.");
+                return;
+            }
+
+            SetFormMode(FormMode.Edit);
+        }
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            if (currentMode == FormMode.New || currentMode == FormMode.Edit)
+            {
+                LoadSetup();
+                SetFormMode(FormMode.View);
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -74,7 +173,7 @@ namespace FA_Module.Forms
                 return;
             }
 
-            if (rdoPeriodWise.Checked == false && rdoQuarterly.Checked == false && rdoYearly.Checked == false)
+            if (!rdoPeriodWise.Checked && !rdoQuarterly.Checked && !rdoYearly.Checked)
             {
                 MessageBox.Show("Please select a Depreciation Method.");
                 return;
@@ -86,57 +185,101 @@ namespace FA_Module.Forms
                 return;
             }
 
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to save the Asset Setup?",
+                "Confirm Save",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
             try
             {
                 using (var db = new tfmsEntities())
                 {
-                    if (db.a_asset_setup.Where(j => j.asset_no_method == txtAssetNoFormat.Text.Trim()).Any())
+                    int companyId = RuntimeValues.CurrentCompany.id;
+                    int userId = RuntimeValues.CurrentUser.id;
+
+                    bool duplicate = db.a_asset_setup.Any(x =>
+                        x.company_id == companyId &&
+                        x.asset_no_method == txtAssetNoFormat.Text.Trim() &&
+                        x.id != (currentSetupId ?? 0));
+
+                    if (duplicate)
                     {
                         MessageBox.Show("Asset Number Format already exists. Please enter a different format.");
                         return;
                     }
 
-                    DialogResult result = MessageBox.Show("Are you sure you want to save the Asset Setup?", "Confirm Save", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    if (result == DialogResult.No)
+                    a_asset_setup setup;
+
+                    if (currentMode == FormMode.New)
                     {
+                        setup = new a_asset_setup();
+
+                        setup.created_by = userId;
+                        setup.created_date = DateTime.Now;
+                        setup.company_id = companyId;
+
+                        db.a_asset_setup.Add(setup);
+                    }
+                    else if (currentMode == FormMode.Edit)
+                    {
+                        setup = db.a_asset_setup.FirstOrDefault(x =>
+                            x.id == currentSetupId &&
+                            x.company_id == companyId);
+
+                        if (setup == null)
+                        {
+                            MessageBox.Show("Asset Setup record not found.");
+                            return;
+                        }
+
+                        hasAssets = db.a_asset_master.Any(x => x.company_id == companyId);
+
+                        if (hasAssets)
+                        {
+                            txtAssetNoFormat.Text = setup.asset_no_method;
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please select New or Edit first.");
                         return;
                     }
 
-                    //MessageBox.Show(cmbExpenseJournal.SelectedValue.ToString());
+                    setup.updated_by = userId;
+                    setup.updated_date = DateTime.Now;
 
-                    a_asset_setup setup = new a_asset_setup
+                    setup.cur_period_id = RuntimeValues.LoggedPeriod.id;
+                    setup.cur_period_start = RuntimeValues.LoggedPeriod.start_date ?? DateTime.Now;
+                    setup.cur_period_end = RuntimeValues.LoggedPeriod.end_date ?? DateTime.Now;
+
+                    setup.calculation_method = cmbCalculationMethod.SelectedItem.ToString();
+                    setup.asset_expense_journal = Convert.ToInt32(cmbExpenseJournal.SelectedValue);
+
+                    if (!hasAssets)
                     {
-                        created_by = RuntimeValues.CurrentUser.id,
-                        created_date = DateTime.Now,
-                        updated_by = RuntimeValues.CurrentUser.id,
-                        updated_date = DateTime.Now,
-                        company_id = RuntimeValues.CurrentCompany.id,
-                        cur_period_id = RuntimeValues.LoggedPeriod.id,
-                        cur_period_start = RuntimeValues.LoggedPeriod.start_date ?? DateTime.Now,
-                        cur_period_end = RuntimeValues.LoggedPeriod.end_date ?? DateTime.Now,
-                        period_expenses_gen = rdoPeriodWise.Checked,
-                        yearly_expenses_gen = rdoYearly.Checked,
-                        quartly_expenses_gen = rdoQuarterly.Checked,
-                        calculation_method = cmbCalculationMethod.SelectedItem.ToString(),
-                        asset_expense_journal = Convert.ToInt32(cmbExpenseJournal.SelectedValue),
-                        asset_no_method = txtAssetNoFormat.Text.Trim()
-                    };
+                        setup.asset_no_method = txtAssetNoFormat.Text.Trim();
+                        setup.period_expenses_gen = rdoPeriodWise.Checked;
+                        setup.yearly_expenses_gen = rdoYearly.Checked;
+                        setup.quartly_expenses_gen = rdoQuarterly.Checked;
+                    }
 
-                   
-                    db.a_asset_setup.Add(setup);
                     db.SaveChanges();
-
                     MessageBox.Show("Asset Setup saved successfully!");
 
                 }
+
+                LoadSetup();
+                SetFormMode(FormMode.View);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error occurred while saving the Asset Setup: " + ex.ToString());
-
-
-
+                MessageBox.Show("An error occurred while saving Asset Setup: " + ex.Message);
             }
         }
+
     }
 }
