@@ -14,15 +14,15 @@ namespace tfms12.Models
     
     public partial class sys_applications
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public sys_applications()
-        {
-            this.blg_setup = new HashSet<blg_setup>();
-            this.custom_report = new HashSet<custom_report>();
-            this.product_price_list_item = new HashSet<product_price_list_item>();
-            this.sys_modules = new HashSet<sys_modules>();
-            this.sys_appobjects = new HashSet<sys_appobjects>();
-        }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        //public sys_applications()
+        //{
+        //    this.blg_setup = new HashSet<blg_setup>();
+        //    this.custom_report = new HashSet<custom_report>();
+        //    this.product_price_list_item = new HashSet<product_price_list_item>();
+        //    this.sys_modules = new HashSet<sys_modules>();
+        //    this.sys_appobjects = new HashSet<sys_appobjects>();
+        //}
     
         public int id { get; set; }
         public Nullable<int> created_by { get; set; }
@@ -36,15 +36,15 @@ namespace tfms12.Models
         public Nullable<bool> activated { get; set; }
         public Nullable<int> module_nos { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<blg_setup> blg_setup { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<custom_report> custom_report { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<product_price_list_item> product_price_list_item { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<sys_modules> sys_modules { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<sys_appobjects> sys_appobjects { get; set; }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        //public virtual ICollection<blg_setup> blg_setup { get; set; }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        //public virtual ICollection<custom_report> custom_report { get; set; }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        //public virtual ICollection<product_price_list_item> product_price_list_item { get; set; }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        //public virtual ICollection<sys_modules> sys_modules { get; set; }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        //public virtual ICollection<sys_appobjects> sys_appobjects { get; set; }
     }
 }

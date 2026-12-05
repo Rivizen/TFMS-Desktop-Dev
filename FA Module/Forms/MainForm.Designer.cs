@@ -41,6 +41,7 @@
             this.btnAssetSetup = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.pnlContent = new System.Windows.Forms.Panel();
+            this.btnJnlType = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
             this.SuspendLayout();
@@ -111,6 +112,7 @@
             // pnlSidebar
             // 
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(64)))), ((int)(((byte)(153)))));
+            this.pnlSidebar.Controls.Add(this.btnJnlType);
             this.pnlSidebar.Controls.Add(this.btnAssetLedger);
             this.pnlSidebar.Controls.Add(this.btnDepreciation);
             this.pnlSidebar.Controls.Add(this.btnAssetMaster);
@@ -221,6 +223,21 @@
             this.pnlContent.Size = new System.Drawing.Size(1114, 631);
             this.pnlContent.TabIndex = 2;
             // 
+            // btnJnlType
+            // 
+            this.btnJnlType.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnJnlType.FlatAppearance.BorderSize = 0;
+            this.btnJnlType.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnJnlType.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnJnlType.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnJnlType.Location = new System.Drawing.Point(0, 270);
+            this.btnJnlType.Name = "btnJnlType";
+            this.btnJnlType.Size = new System.Drawing.Size(150, 45);
+            this.btnJnlType.TabIndex = 7;
+            this.btnJnlType.Text = "Journal Type";
+            this.btnJnlType.UseVisualStyleBackColor = true;
+            this.btnJnlType.Click += new System.EventHandler(this.btnJnlType_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -255,6 +272,7 @@
         private AssetSetupControl assetSetupControl1;
         private System.Windows.Forms.Label txtDate;
         private System.Windows.Forms.Label txtCompany;
+        private System.Windows.Forms.Button btnJnlType;
     }
 }
 

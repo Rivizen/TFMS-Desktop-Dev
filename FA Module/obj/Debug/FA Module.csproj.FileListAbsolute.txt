@@ -70,3 +70,4 @@ C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Thread
 C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.Threading.Tasks.Extensions.dll
 C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\bin\Debug\System.ValueTuple.dll
 C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA Module.csproj.Up2Date
+C:\Users\Charith\source\repos\TFMS-Desktop-Dev\FA Module\obj\Debug\FA_Module.Forms.JournalTypeControl.resources

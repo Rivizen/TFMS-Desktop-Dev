@@ -42,6 +42,8 @@ namespace TFMS
 
         public virtual DbSet<product_category> product_category { get; set; }
 
+        public virtual DbSet<sys_applications> sys_applications { get; set; }
+
         //public virtual DbSet<journal_line> journal_line { get; set; }
         //public virtual DbSet<company> company { get; set; }
 

@@ -85,6 +85,19 @@ namespace FA_Module.Forms
             pnlContent.Controls.Add(depGen);
         }
 
+        private void LoadJournalType()
+        {
+            pnlContent.Controls.Clear();
+
+            JournalTypeControl jnlType = new JournalTypeControl();
+
+            jnlType.Dock = DockStyle.Fill;
+
+            this.Text = "FA Module - Journal Type";
+
+            pnlContent.Controls.Add(jnlType);
+        }
+
         private void btnAssetSetup_Click(object sender, EventArgs e)
         {
             LoadAssetSetup();
@@ -109,6 +122,11 @@ namespace FA_Module.Forms
         private void btnDepreciation_Click(object sender, EventArgs e)
         {
             LoadDepreciation();
+        }
+
+        private void btnJnlType_Click(object sender, EventArgs e)
+        {
+            LoadJournalType();
         }
     }
 }
