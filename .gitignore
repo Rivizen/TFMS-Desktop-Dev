@@ -20,3 +20,7 @@
 # Temporary files
 *.tmp
 *.bak
+/FA Module/bin/Debug/FA Module.exe
+/FA Module/bin/Debug/FA Module.exe.config
+/FA Module/bin/Debug/FA Module.pdb
+/FA Module/App.config
