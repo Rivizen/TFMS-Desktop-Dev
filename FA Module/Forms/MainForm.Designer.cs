@@ -34,6 +34,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.pnlSidebar = new System.Windows.Forms.Panel();
+            this.btnJnlType = new System.Windows.Forms.Button();
             this.btnAssetLedger = new System.Windows.Forms.Button();
             this.btnDepreciation = new System.Windows.Forms.Button();
             this.btnAssetMaster = new System.Windows.Forms.Button();
@@ -41,7 +42,6 @@
             this.btnAssetSetup = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.pnlContent = new System.Windows.Forms.Panel();
-            this.btnJnlType = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
             this.SuspendLayout();
@@ -125,6 +125,21 @@
             this.pnlSidebar.Size = new System.Drawing.Size(150, 631);
             this.pnlSidebar.TabIndex = 1;
             // 
+            // btnJnlType
+            // 
+            this.btnJnlType.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnJnlType.FlatAppearance.BorderSize = 0;
+            this.btnJnlType.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnJnlType.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnJnlType.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnJnlType.Location = new System.Drawing.Point(-3, 45);
+            this.btnJnlType.Name = "btnJnlType";
+            this.btnJnlType.Size = new System.Drawing.Size(150, 45);
+            this.btnJnlType.TabIndex = 7;
+            this.btnJnlType.Text = "Journal Type";
+            this.btnJnlType.UseVisualStyleBackColor = true;
+            this.btnJnlType.Click += new System.EventHandler(this.btnJnlType_Click);
+            // 
             // btnAssetLedger
             // 
             this.btnAssetLedger.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -132,7 +147,7 @@
             this.btnAssetLedger.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAssetLedger.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAssetLedger.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAssetLedger.Location = new System.Drawing.Point(0, 225);
+            this.btnAssetLedger.Location = new System.Drawing.Point(0, 270);
             this.btnAssetLedger.Name = "btnAssetLedger";
             this.btnAssetLedger.Size = new System.Drawing.Size(150, 45);
             this.btnAssetLedger.TabIndex = 6;
@@ -147,7 +162,7 @@
             this.btnDepreciation.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDepreciation.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDepreciation.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnDepreciation.Location = new System.Drawing.Point(0, 180);
+            this.btnDepreciation.Location = new System.Drawing.Point(0, 225);
             this.btnDepreciation.Name = "btnDepreciation";
             this.btnDepreciation.Size = new System.Drawing.Size(150, 45);
             this.btnDepreciation.TabIndex = 5;
@@ -162,7 +177,7 @@
             this.btnAssetMaster.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAssetMaster.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAssetMaster.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAssetMaster.Location = new System.Drawing.Point(0, 135);
+            this.btnAssetMaster.Location = new System.Drawing.Point(0, 180);
             this.btnAssetMaster.Name = "btnAssetMaster";
             this.btnAssetMaster.Size = new System.Drawing.Size(150, 45);
             this.btnAssetMaster.TabIndex = 4;
@@ -177,7 +192,7 @@
             this.btnAssetCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAssetCategories.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAssetCategories.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAssetCategories.Location = new System.Drawing.Point(0, 90);
+            this.btnAssetCategories.Location = new System.Drawing.Point(0, 135);
             this.btnAssetCategories.Name = "btnAssetCategories";
             this.btnAssetCategories.Size = new System.Drawing.Size(150, 45);
             this.btnAssetCategories.TabIndex = 3;
@@ -192,7 +207,7 @@
             this.btnAssetSetup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAssetSetup.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAssetSetup.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAssetSetup.Location = new System.Drawing.Point(0, 45);
+            this.btnAssetSetup.Location = new System.Drawing.Point(0, 90);
             this.btnAssetSetup.Name = "btnAssetSetup";
             this.btnAssetSetup.Size = new System.Drawing.Size(150, 45);
             this.btnAssetSetup.TabIndex = 2;
@@ -222,21 +237,6 @@
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Size = new System.Drawing.Size(1114, 631);
             this.pnlContent.TabIndex = 2;
-            // 
-            // btnJnlType
-            // 
-            this.btnJnlType.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnJnlType.FlatAppearance.BorderSize = 0;
-            this.btnJnlType.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnJnlType.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnJnlType.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnJnlType.Location = new System.Drawing.Point(0, 270);
-            this.btnJnlType.Name = "btnJnlType";
-            this.btnJnlType.Size = new System.Drawing.Size(150, 45);
-            this.btnJnlType.TabIndex = 7;
-            this.btnJnlType.Text = "Journal Type";
-            this.btnJnlType.UseVisualStyleBackColor = true;
-            this.btnJnlType.Click += new System.EventHandler(this.btnJnlType_Click);
             // 
             // MainForm
             // 

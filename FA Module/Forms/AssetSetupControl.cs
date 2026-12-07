@@ -35,9 +35,21 @@ namespace FA_Module.Forms
 
         private void period_load()
         {
+            if (RuntimeValues.LoggedPeriod == null)
+            {
+                //MessageBox.Show("Logged period is not set. Please set the logged period.");
+                // Here we have to handle the case when LoggedPeriod is null. For now, we can just return or set default values.
+                GetPresentFiscalYear();
+                return;
+            }
             period_master curPeriod = RuntimeValues.LoggedPeriod;
             txtPeriodStart.Text = curPeriod.start_date.ToString();
             txtPeriodEnd.Text = curPeriod.end_date.ToString();
+        }
+
+        private void GetPresentFiscalYear()
+        {
+            //throw new NotImplementedException();
         }
 
         private void LoadSetup()
@@ -98,9 +110,16 @@ namespace FA_Module.Forms
 
         private void loadCmb()
         {
+            int id = 0;
             using (var db = new tfmsEntities())
             {
-                int id = db.sys_journal_type.Where(t => t.type_code == "FA").FirstOrDefault().id;
+                // Here we have to check the journal type code for "FA" and get its id. Assuming "FA" is the code for Fixed Assets.
+                sys_journal_type FaType = db.sys_journal_type.FirstOrDefault(t => t.type_code == "FA");
+                if (FaType != null)
+                {
+                    id = FaType.id;
+                }
+
                 var journals = db.journal
                     .Where(j => j.journal_type_id == id && j.company_id == RuntimeValues.CurrentCompany.id)
                     .Select(j => new
