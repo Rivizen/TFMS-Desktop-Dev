@@ -35,30 +35,17 @@ namespace FA_Module.Forms
 
         private void period_load()
         {
-            if (RuntimeValues.LoggedPeriod == null)
-            {
-                //MessageBox.Show("Logged period is not set. Please set the logged period.");
-                // Here we have to handle the case when LoggedPeriod is null. For now, we can just return or set default values.
-                GetPresentFiscalYear();
-                return;
-            }
-            period_master curPeriod = RuntimeValues.LoggedPeriod;
-            txtPeriodStart.Text = curPeriod.start_date.ToString();
-            txtPeriodEnd.Text = curPeriod.end_date.ToString();
-        }
+            var curPeriod = RuntimeValues.LoggedPeriod;
 
-        private void GetPresentFiscalYear()
-        {
-            //throw new NotImplementedException();
+            txtPeriodStart.Text = curPeriod?.start_date?.ToString("dd/MM/yyyy") ?? "";
+            txtPeriodEnd.Text = curPeriod?.end_date?.ToString("dd/MM/yyyy") ?? "";
         }
 
         private void LoadSetup()
         {
             using (var db = new tfmsEntities())
             {
-                var setup = db.a_asset_setup
-                    .FirstOrDefault(x =>
-                        x.company_id == RuntimeValues.CurrentCompany.id);
+                var setup = db.a_asset_setup.FirstOrDefault(x => x.company_id == RuntimeValues.CurrentCompany.id);
 
                 if (setup == null)
                 {
@@ -68,6 +55,8 @@ namespace FA_Module.Forms
                 }
 
                 currentSetupId = setup.id;
+                txtPeriodStart.Text = setup.cur_period_start.ToString("dd/MM/yyyy");
+                txtPeriodEnd.Text = setup.cur_period_end.ToString("dd/MM/yyyy");
 
                 hasAssets = db.a_asset_master.Any(x => x.company_id == RuntimeValues.CurrentCompany.id);
 
@@ -113,7 +102,6 @@ namespace FA_Module.Forms
             int id = 0;
             using (var db = new tfmsEntities())
             {
-                // Here we have to check the journal type code for "FA" and get its id. Assuming "FA" is the code for Fixed Assets.
                 sys_journal_type FaType = db.sys_journal_type.FirstOrDefault(t => t.type_code == "FA");
                 if (FaType != null)
                 {
@@ -169,6 +157,7 @@ namespace FA_Module.Forms
 
             SetFormMode(FormMode.Edit);
         }
+
         private void btnClear_Click(object sender, EventArgs e)
         {
             if (currentMode == FormMode.New || currentMode == FormMode.Edit)
@@ -235,19 +224,34 @@ namespace FA_Module.Forms
 
                     if (currentMode == FormMode.New)
                     {
+                        var currentPeriod = RuntimeValues.LoggedPeriod;
+
+                        if (currentPeriod == null || !currentPeriod.start_date.HasValue || !currentPeriod.end_date.HasValue)
+                        {
+                            MessageBox.Show(
+                                "Current accounting period is not available.",
+                                "Validation",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+
+                            return;
+                        }
+
                         setup = new a_asset_setup();
 
                         setup.created_by = userId;
                         setup.created_date = DateTime.Now;
                         setup.company_id = companyId;
 
+                        setup.cur_period_id = currentPeriod.id;
+                        setup.cur_period_start = currentPeriod.start_date.Value;
+                        setup.cur_period_end = currentPeriod.end_date.Value;
+
                         db.a_asset_setup.Add(setup);
                     }
                     else if (currentMode == FormMode.Edit)
                     {
-                        setup = db.a_asset_setup.FirstOrDefault(x =>
-                            x.id == currentSetupId &&
-                            x.company_id == companyId);
+                        setup = db.a_asset_setup.FirstOrDefault(x => x.id == currentSetupId && x.company_id == companyId);
 
                         if (setup == null)
                         {
@@ -270,10 +274,6 @@ namespace FA_Module.Forms
 
                     setup.updated_by = userId;
                     setup.updated_date = DateTime.Now;
-
-                    setup.cur_period_id = RuntimeValues.LoggedPeriod.id;
-                    setup.cur_period_start = RuntimeValues.LoggedPeriod.start_date ?? DateTime.Now;
-                    setup.cur_period_end = RuntimeValues.LoggedPeriod.end_date ?? DateTime.Now;
 
                     setup.calculation_method = cmbCalculationMethod.SelectedItem.ToString();
                     setup.asset_expense_journal = Convert.ToInt32(cmbExpenseJournal.SelectedValue);

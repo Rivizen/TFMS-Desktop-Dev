@@ -42,6 +42,7 @@
             this.btnAssetSetup = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.pnlContent = new System.Windows.Forms.Panel();
+            this.btnJournalCreation = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
             this.SuspendLayout();
@@ -112,6 +113,7 @@
             // pnlSidebar
             // 
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(64)))), ((int)(((byte)(153)))));
+            this.pnlSidebar.Controls.Add(this.btnJournalCreation);
             this.pnlSidebar.Controls.Add(this.btnJnlType);
             this.pnlSidebar.Controls.Add(this.btnAssetLedger);
             this.pnlSidebar.Controls.Add(this.btnDepreciation);
@@ -132,7 +134,7 @@
             this.btnJnlType.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnJnlType.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnJnlType.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnJnlType.Location = new System.Drawing.Point(-3, 45);
+            this.btnJnlType.Location = new System.Drawing.Point(0, 45);
             this.btnJnlType.Name = "btnJnlType";
             this.btnJnlType.Size = new System.Drawing.Size(150, 45);
             this.btnJnlType.TabIndex = 7;
@@ -207,7 +209,7 @@
             this.btnAssetSetup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAssetSetup.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAssetSetup.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAssetSetup.Location = new System.Drawing.Point(0, 90);
+            this.btnAssetSetup.Location = new System.Drawing.Point(0, 315);
             this.btnAssetSetup.Name = "btnAssetSetup";
             this.btnAssetSetup.Size = new System.Drawing.Size(150, 45);
             this.btnAssetSetup.TabIndex = 2;
@@ -237,6 +239,21 @@
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Size = new System.Drawing.Size(1114, 631);
             this.pnlContent.TabIndex = 2;
+            // 
+            // btnJournalCreation
+            // 
+            this.btnJournalCreation.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnJournalCreation.FlatAppearance.BorderSize = 0;
+            this.btnJournalCreation.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnJournalCreation.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnJournalCreation.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnJournalCreation.Location = new System.Drawing.Point(0, 90);
+            this.btnJournalCreation.Name = "btnJournalCreation";
+            this.btnJournalCreation.Size = new System.Drawing.Size(150, 45);
+            this.btnJournalCreation.TabIndex = 8;
+            this.btnJournalCreation.Text = "Journal Creation";
+            this.btnJournalCreation.UseVisualStyleBackColor = true;
+            this.btnJournalCreation.Click += new System.EventHandler(this.btnJournalCreation_Click);
             // 
             // MainForm
             // 
@@ -273,6 +290,7 @@
         private System.Windows.Forms.Label txtDate;
         private System.Windows.Forms.Label txtCompany;
         private System.Windows.Forms.Button btnJnlType;
+        private System.Windows.Forms.Button btnJournalCreation;
     }
 }
 

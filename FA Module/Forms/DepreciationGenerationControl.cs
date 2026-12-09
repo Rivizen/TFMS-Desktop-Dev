@@ -226,6 +226,7 @@ namespace FA_Module.Forms
             int companyId = RuntimeValues.CurrentCompany.id;
             int userId = RuntimeValues.CurrentUser.id;
             int periodId = RuntimeValues.LoggedPeriod.id;
+            period_master period = RuntimeValues.LoggedPeriod;
             DateTime transactionDate = RuntimeValues.LoggedPeriod.end_date ?? DateTime.Now;
 
             int generatedCount = 0;
@@ -235,6 +236,8 @@ namespace FA_Module.Forms
             {
                 try
                 {
+                    var setup = db.a_asset_setup.FirstOrDefault(x => x.company_id == companyId);
+
                     foreach (var row in previewRows)
                     {
                         var asset = db.a_asset_master.Find(row.AssetId);
@@ -245,8 +248,7 @@ namespace FA_Module.Forms
                         if (asset.asset_status == false || asset.disposal_status == true)
                             continue;
 
-                        bool alreadyGenerated =
-                            db.a_asset_ledger.Any(x =>
+                        bool alreadyGenerated = db.a_asset_ledger.Any(x =>
                                 x.asset_id == asset.id &&
                                 x.period_id == periodId &&
                                 x.entry_type == "Depreciation");
@@ -315,6 +317,15 @@ namespace FA_Module.Forms
 
                         generatedCount++;
                     }
+
+                    //Update asset setup
+
+                    setup.updated_by = userId;
+                    setup.updated_date = DateTime.Now;
+
+                    setup.cur_period_id = periodId;
+                    setup.cur_period_start = period.start_date.Value;
+                    setup.cur_period_end = period.end_date.Value;
 
                     db.SaveChanges();
 

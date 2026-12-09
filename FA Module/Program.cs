@@ -22,7 +22,6 @@ namespace FA_Module
             {
                 using (var db = new tfmsEntities())
                 {
-                    db.Database.Connection.Open();
 
                     var curPeriod = db.period_master.FirstOrDefault(p => p.id == 67);
                     RuntimeValues.LoggedPeriod = curPeriod;
@@ -51,7 +50,6 @@ namespace FA_Module
                         role_name = "Administrator",
                     };
 
-                    db.Database.Connection.Close();
                 }
 
                 Application.Run(new MainForm());

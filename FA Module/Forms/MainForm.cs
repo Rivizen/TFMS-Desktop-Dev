@@ -98,10 +98,22 @@ namespace FA_Module.Forms
             pnlContent.Controls.Add(jnlType);
         }
 
+        private void LoadJournalCreation()
+        {
+            pnlContent.Controls.Clear();
+
+            JournalCreationControl jnlCreation = new JournalCreationControl();
+
+            jnlCreation.Dock = DockStyle.Fill;
+
+            this.Text = "FA Module - Journal Creation";
+
+            pnlContent.Controls.Add(jnlCreation);
+        }
+
         private void btnAssetSetup_Click(object sender, EventArgs e)
         {
             LoadAssetSetup();
-
         }
 
         private void btnAssetCategories_Click(object sender, EventArgs e)
@@ -127,6 +139,11 @@ namespace FA_Module.Forms
         private void btnJnlType_Click(object sender, EventArgs e)
         {
             LoadJournalType();
+        }
+
+        private void btnJournalCreation_Click(object sender, EventArgs e)
+        {
+            LoadJournalCreation();
         }
     }
 }
